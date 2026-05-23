@@ -1,0 +1,43 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"{{CODEX_HOME}}\\hooks\\context_pollution_guard.py\"",
+            "commandWindows": "\"{{PYTHON_EXE}}\" \"{{CODEX_HOME}}\\hooks\\context_pollution_guard.py\"",
+            "timeout": 5,
+            "statusMessage": "Checking context pollution"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"{{CODEX_HOME}}\\hooks\\context_pollution_guard.py\"",
+            "commandWindows": "\"{{PYTHON_EXE}}\" \"{{CODEX_HOME}}\\hooks\\context_pollution_guard.py\"",
+            "timeout": 5,
+            "statusMessage": "Updating context pollution"
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"{{CODEX_HOME}}\\hooks\\context_pollution_guard.py\"",
+            "commandWindows": "\"{{PYTHON_EXE}}\" \"{{CODEX_HOME}}\\hooks\\context_pollution_guard.py\"",
+            "timeout": 5,
+            "statusMessage": "Recording context compaction"
+          }
+        ]
+      }
+    ]
+  }
+}
