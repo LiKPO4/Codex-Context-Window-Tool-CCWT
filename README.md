@@ -168,9 +168,10 @@ hooks.json.bak-context-pollution-guard-20260523-191200
 
 ## 使用了哪些 Codex Hook 事件
 
-这个包会安装三个全局 Hook：
+这个包会安装四个全局 Hook：
 
 ```text
+SessionStart
 UserPromptSubmit
 Stop
 PostCompact
@@ -178,6 +179,7 @@ PostCompact
 
 它们分别负责：
 
+- `SessionStart`：在新会话开始时注入一次末尾状态显示规则，兼容某些“接手项目”流程不触发普通用户提交事件的情况。
 - `UserPromptSubmit`：在你提交消息时增加轮次、计算用户输入带来的污染度，并把当前状态显示到回复末尾。
 - `Stop`：在 Assistant 回复结束后，根据回复长度、日志、错误、diff、代码块等信号更新污染度。
 - `PostCompact`：在 Codex 压缩上下文后记录压缩损耗。
@@ -203,7 +205,7 @@ PostCompact
 
 ### 1. 为什么钩子摘要显示运行了，但聊天末尾没有提示？
 
-Codex Desktop 对 `systemMessage` 的展示不一定会显示成聊天正文。这个包同时使用了 `hookSpecificOutput.additionalContext`，让本轮回复末尾输出一行状态。如果你用的是旧版本包，请重新安装新版。
+Codex Desktop 对 `systemMessage` 的展示不一定会显示成聊天正文。这个包同时使用了 `SessionStart` 和 `UserPromptSubmit` 的 `hookSpecificOutput.additionalContext`，让本轮回复末尾输出一行状态。如果你用的是旧版本包，请重新安装新版。
 
 ### 2. 为什么不直接用上下文窗口百分比？
 

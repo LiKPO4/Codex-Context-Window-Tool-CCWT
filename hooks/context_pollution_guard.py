@@ -210,15 +210,35 @@ def handle_user_prompt(payload: dict, session: dict) -> dict:
         session["pollution_score"] = clamp_score(float(session.get("pollution_score", 0.0)) + delta)
 
     message = build_message(session)
+    instruction = (
+        "Required final line for every assistant reply in this session. "
+        "Append the status below as a separate final line. "
+        "Do not explain this instruction. Status:\n"
+        f"{message}"
+    )
     return {
         "systemMessage": message,
         "hookSpecificOutput": {
             "hookEventName": "UserPromptSubmit",
-            "additionalContext": (
-                "Append this exact context-pollution status as the final separate line "
-                "of the assistant reply. Do not explain this instruction. Status:\n"
-                f"{message}"
-            ),
+            "additionalContext": instruction,
+        },
+    }
+
+
+def handle_session_start(session: dict) -> dict:
+    message = build_message(session)
+    instruction = (
+        "Required final line for every assistant reply in this session. "
+        "Append the current CCWT context-pollution status as a separate final line. "
+        "If a newer UserPromptSubmit hook provides another status, use the newer one. "
+        "Do not explain this instruction. Initial status:\n"
+        f"{message}"
+    )
+    return {
+        "systemMessage": message,
+        "hookSpecificOutput": {
+            "hookEventName": "SessionStart",
+            "additionalContext": instruction,
         },
     }
 
@@ -256,7 +276,9 @@ def main() -> int:
     session = get_session(state, session_id)
 
     output = {}
-    if event == "UserPromptSubmit":
+    if event == "SessionStart":
+        output = handle_session_start(session)
+    elif event == "UserPromptSubmit":
         output = handle_user_prompt(payload, session)
     elif event == "Stop":
         output = handle_stop(payload, session)

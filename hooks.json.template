@@ -1,5 +1,18 @@
 {
   "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"{{CODEX_HOME}}\\hooks\\context_pollution_guard.py\"",
+            "commandWindows": "\"{{PYTHON_EXE}}\" \"{{CODEX_HOME}}\\hooks\\context_pollution_guard.py\"",
+            "timeout": 5,
+            "statusMessage": "Starting context pollution guard"
+          }
+        ]
+      }
+    ],
     "UserPromptSubmit": [
       {
         "hooks": [
